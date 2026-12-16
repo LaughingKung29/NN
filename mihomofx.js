@@ -66,6 +66,9 @@ const prefixRules = [
   // 私有网络直连
   'RULE-SET,private,直连',
 
+  // 马来 Astro IPTV 源需新加坡出口
+  'DOMAIN-SUFFIX,astro.com.my,新加坡',
+
   // 国内直连
   'RULE-SET,geolocation-cn,直连',
   'RULE-SET,games_cn,直连', // 已包含 steam 下载域名
