@@ -80,6 +80,9 @@ const prefixRules = [
   'DOMAIN,videos-f.jwpsrv.com,美国',
   'DOMAIN-SUFFIX,amagi.tv,美国',
 
+  // Muse 桌面端账号接口与 muse.ai 统一走 AI 出口，避免会话跨地区断连
+  'DOMAIN,meta.graph.meta.com,AI',
+
   // 国内直连
   'RULE-SET,geolocation-cn,直连',
   'RULE-SET,games_cn,直连', // 已包含 steam 下载域名
