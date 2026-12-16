@@ -1642,7 +1642,7 @@ function main(config) {
   newConfig['rule-providers'] = finalRuleProviders;
 
   newConfig['rules'] = [
-    ...prefixRules,
+    ...prefixRules.map((r) => (r.endsWith(',新加坡') && !generatedRegionGroups.some((g) => g.name === '新加坡') ? r.replace(/,新加坡$/, ',默认代理') : r)),
     ...(ruleOptionsEnable.屏蔽国外QUIC ? blockForeignQuic : []),
     ...functionalRules,
 
