@@ -982,6 +982,8 @@ function buildCustomizeGroups(filteredProxies, customizeList = customizeProxies)
     ...selectBaseOption,
     name: chainEnabled ? '链式落地' : '自建节点',
     timeout: 10000,
+    interval: 600,
+    lazy: true,
     proxies: customProxyNames,
     icon: `${iconBaseUrl}Server.svg`,
   };
@@ -1026,6 +1028,8 @@ function buildFunctionalGroups(filteredProxies, generatedRegionGroups, customize
           ...selectBaseOption,
           name: dialerProxyName,
           timeout: 10000,
+          interval: 600,
+          lazy: true,
           proxies: filteredProxyNames,
           icon: `${iconBaseUrl}Bypass.svg`,
         }

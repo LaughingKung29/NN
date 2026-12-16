@@ -951,6 +951,8 @@ function buildChainNodeGroups(filteredProxies, sourceProviders = null) {
     ...selectBaseOption,
     name: chainExitGroupName,
     timeout: 10000,
+    interval: 600,
+    lazy: true,
     // 仅使用显式生成的落地副本，避免 include-all 再次扫描造成重复。
     proxies: customProxyNames,
     icon: `${iconBaseUrl}Server.svg`,
@@ -1025,6 +1027,8 @@ function buildFunctionalGroups(filteredProxies, generatedRegionGroups, customize
           ...selectBaseOption,
           name: dialerProxyName,
           timeout: 10000,
+          interval: 600,
+          lazy: true,
           // 前置组只使用原始节点，避免 include-all 与显式列表重复叠加。
           'empty-fallback': 'REJECT',
           proxies: frontProxyNames,
