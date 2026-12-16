@@ -21,6 +21,7 @@ const ruleOptionsEnable = {
   手动选择: true, // 是否启用手动选择策略组
   自动选择: true, // 是否启用自动选择策略组
   负载均衡: true, // 是否启用负载均衡策略组
+  Smart: true, // 是否启用Smart智能选点策略组（Concord内核）
 
   // 以下为分流策略配置
   FCM: false, // GoogleFCM服务
@@ -322,6 +323,17 @@ const urlTestBaseOption = {
   'exclude-type': 'DIRECT',
   icon: `${iconBaseUrl}Auto.svg`,
   hidden: true,
+};
+
+// smart智能选点策略组通用配置（Concord内核，按网站历史表现选节点）
+const smartBaseOption = {
+  ...groupBaseOption,
+  type: 'smart',
+  interval: 600,
+  lazy: true,
+  tolerance: 50,
+  'exclude-type': 'DIRECT',
+  icon: `${iconBaseUrl}Auto.svg`,
 };
 
 // load-balance策略组通用配置
@@ -632,6 +644,12 @@ const serviceConfigs = [
     },
     icon: `${iconBaseUrl}PikPak.svg`,
     rules: ['RULE-SET,pikpak,PikPak'],
+  },
+  {
+    name: 'Smart',
+    baseOption: smartBaseOption,
+    includeAll: true,
+    icon: `${iconBaseUrl}Auto.svg`,
   },
   {
     name: 'Spotify',
@@ -1070,7 +1088,7 @@ function buildFunctionalGroups(filteredProxies, generatedRegionGroups, customize
   functionalGroups.push({
     ...selectBaseOption,
     name: '默认代理',
-    proxies: [...groupNamesOfSelect, ...baseGroupNames, ...customGroupNames],
+    proxies: [...groupNamesOfSelect, ...baseGroupNames, ...(ruleOptionsEnable.Smart ? ['Smart'] : []), ...customGroupNames],
     'default-selected': '手动选择',
     icon: `${iconBaseUrl}Proxy.svg`,
   });
