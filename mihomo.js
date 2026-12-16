@@ -300,7 +300,7 @@ const baseRuleProviders = {
 
 // 策略组公共配置
 const groupBaseOption = {
-  timeout: 3000,
+  timeout: 8000,
   url: 'https://www.apple.com/library/test/success.html',
   'max-failed-times': 3,
   'empty-fallback': 'REJECT',
@@ -981,6 +981,7 @@ function buildCustomizeGroups(filteredProxies, customizeList = customizeProxies)
   const customGroup = {
     ...selectBaseOption,
     name: chainEnabled ? '链式落地' : '自建节点',
+    timeout: 10000,
     proxies: customProxyNames,
     icon: `${iconBaseUrl}Server.svg`,
   };
@@ -1024,6 +1025,7 @@ function buildFunctionalGroups(filteredProxies, generatedRegionGroups, customize
       ? {
           ...selectBaseOption,
           name: dialerProxyName,
+          timeout: 10000,
           proxies: filteredProxyNames,
           icon: `${iconBaseUrl}Bypass.svg`,
         }
@@ -1504,7 +1506,7 @@ function buildDnsAndHostsConfig(config, filteredProxies) {
     'fake-ip-filter': [
       'rule-set:private',
       'rule-set:fakeip_filter',
-      'rule-set:geolocation-cn',
+      'rule-set:cn',
       ...(minimalModeEnabled ? [] : ruleOptionsEnable['FCM'] ? ['rule-set:googlefcm'] : []),
       ...proxyFakeIpFilter,
     ],
@@ -1595,6 +1597,7 @@ function main(config) {
     'auto-route': true,
     'strict-route': true,
     'auto-detect-interface': true,
+    'congestion-controller': 'bbr',
     'dns-hijack': ['any:53', 'tcp://any:53'],
   };
 
@@ -1619,6 +1622,7 @@ function main(config) {
     'RULE-SET,cn_ip,直连',
     'RULE-SET,private_ip,直连',
     `MATCH,${ruleOptionsEnable.极简模式 ? '默认代理' : '漏网之鱼'}`,
+    'NETWORK,UDP,REJECT',
   ];
 
   return newConfig;

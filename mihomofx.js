@@ -950,6 +950,7 @@ function buildChainNodeGroups(filteredProxies, sourceProviders = null) {
   const customGroup = {
     ...selectBaseOption,
     name: chainExitGroupName,
+    timeout: 10000,
     // 仅使用显式生成的落地副本，避免 include-all 再次扫描造成重复。
     proxies: customProxyNames,
     icon: `${iconBaseUrl}Server.svg`,
@@ -1023,6 +1024,7 @@ function buildFunctionalGroups(filteredProxies, generatedRegionGroups, customize
       ? {
           ...selectBaseOption,
           name: dialerProxyName,
+          timeout: 10000,
           // 前置组只使用原始节点，避免 include-all 与显式列表重复叠加。
           'empty-fallback': 'REJECT',
           proxies: frontProxyNames,
@@ -1509,7 +1511,7 @@ function buildDnsAndHostsConfig(config, filteredProxies) {
     'fake-ip-filter': [
       'rule-set:private',
       'rule-set:fakeip_filter',
-      'rule-set:geolocation-cn',
+      'rule-set:cn',
       ...(minimalModeEnabled ? [] : ruleOptionsEnable['FCM'] ? ['rule-set:googlefcm'] : []),
       ...proxyFakeIpFilter,
     ],
@@ -1598,6 +1600,7 @@ function main(config) {
     'auto-route': true,
     'strict-route': true,
     'auto-detect-interface': true,
+    'congestion-controller': 'bbr',
     'dns-hijack': ['any:53', 'tcp://any:53'],
   };
 
@@ -1623,6 +1626,7 @@ function main(config) {
     'RULE-SET,cn_ip,直连',
     'RULE-SET,private_ip,直连',
     `MATCH,${ruleOptionsEnable.极简模式 ? '默认代理' : '漏网之鱼'}`,
+    'NETWORK,UDP,REJECT',
   ];
 
   return newConfig;
