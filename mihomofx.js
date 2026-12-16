@@ -69,6 +69,17 @@ const prefixRules = [
   // 马来 Astro IPTV 源需新加坡出口
   'DOMAIN-SUFFIX,astro.com.my,新加坡',
 
+  // TVB Anywhere 北美需美国出口
+  'DOMAIN-SUFFIX,tvbanywherena.com,美国',
+  'DOMAIN-SUFFIX,tvbanywhereplusna.com,美国',
+  'DOMAIN-SUFFIX,tvbanywhere.com,美国',
+  'DOMAIN-SUFFIX,encoretvb.com,美国',
+  'DOMAIN,edge.api.brightcove.com,美国',
+  'DOMAIN,bcbolt446c5271-a.akamaihd.net,美国',
+  'DOMAIN,content.jwplatform.com,美国',
+  'DOMAIN,videos-f.jwpsrv.com,美国',
+  'DOMAIN-SUFFIX,amagi.tv,美国',
+
   // 国内直连
   'RULE-SET,geolocation-cn,直连',
   'RULE-SET,games_cn,直连', // 已包含 steam 下载域名
@@ -1642,7 +1653,7 @@ function main(config) {
   newConfig['rule-providers'] = finalRuleProviders;
 
   newConfig['rules'] = [
-    ...prefixRules.map((r) => (r.endsWith(',新加坡') && !generatedRegionGroups.some((g) => g.name === '新加坡') ? r.replace(/,新加坡$/, ',默认代理') : r)),
+    ...prefixRules.map((r) => { const m = r.match(/,(新加坡|美国)$/); return m && !generatedRegionGroups.some((g) => g.name === m[1]) ? r.replace(/,(新加坡|美国)$/, ',默认代理') : r; }),
     ...(ruleOptionsEnable.屏蔽国外QUIC ? blockForeignQuic : []),
     ...functionalRules,
 
