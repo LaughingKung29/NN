@@ -80,9 +80,6 @@ const prefixRules = [
   'DOMAIN,videos-f.jwpsrv.com,美国',
   'DOMAIN-SUFFIX,amagi.tv,美国',
 
-  // Muse 桌面端账号接口与 muse.ai 统一走 AI 出口，避免会话跨地区断连
-  'DOMAIN,meta.graph.meta.com,AI',
-
   // 国内直连
   'RULE-SET,geolocation-cn,直连',
   'RULE-SET,games_cn,直连', // 已包含 steam 下载域名
@@ -634,6 +631,9 @@ const serviceConfigs = [
     },
     icon: `${iconBaseUrl}Emby.svg`,
     rules: [
+      'DOMAIN,emby1.69yun69.net,Emby',
+      'DOMAIN,emby2.69yun69.net,Emby',
+      'DOMAIN,emby3.69yun69.net,Emby',
       'RULE-SET,emby,Emby',
       'RULE-SET,emos,Emby',
       'DOMAIN-SUFFIX,mb3admin.com,Emby',
