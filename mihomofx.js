@@ -613,9 +613,6 @@ const serviceConfigs = [
     },
     icon: `${iconBaseUrl}Emby.svg`,
     rules: [
-      'DOMAIN,emby1.69yun69.net,Emby',
-      'DOMAIN,emby2.69yun69.net,Emby',
-      'DOMAIN,emby3.69yun69.net,Emby',
       'RULE-SET,emby,Emby',
       'RULE-SET,emos,Emby',
       'DOMAIN-SUFFIX,mb3admin.com,Emby',
