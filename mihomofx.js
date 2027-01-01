@@ -26,9 +26,9 @@ const ruleOptionsEnable = {
   // 以下为分流策略配置
   FCM: false, // GoogleFCM服务
   YouTube: true, // YouTube视频平台
-  Google: true, // Google服务
+  Google: false, // Google服务
   AI: true, // 国外AI服务
-  Microsoft: true, // Microsoft服务
+  Microsoft: false, // Microsoft服务
   Apple: false, // Apple服务
   Telegram: true, // Telegram通讯软件
   Steam: false, // Steam游戏平台
