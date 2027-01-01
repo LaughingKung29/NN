@@ -936,6 +936,7 @@ function createRegionGroup(name, icon, proxies) {
         name,
         icon,
         proxies: [...proxies, urlTestName],
+        'default-selected': urlTestName,
         hidden: hideManualSelectGroupEnabled,
       },
     ];
