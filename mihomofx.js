@@ -909,6 +909,7 @@ function createRegionGroup(name, icon, proxies) {
     return [
       {
         ...smartBaseOption,
+        hidden: true,
         name: urlTestName,
         proxies,
       },
