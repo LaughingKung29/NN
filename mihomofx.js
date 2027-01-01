@@ -175,6 +175,12 @@ const regionDefinitions = [
     regex: /🇹🇼|台湾|台北|高雄|(?<![A-Za-z])TWN?(?![A-Za-z])|taiwan/i,
     icon: `${iconBaseUrl}Taiwan.svg`,
   },
+  {
+    name: '德国',
+    flag: '🇩🇪',
+    regex: /🇩🇪|德国|柏林|慕尼黑|法兰克福|(?<![A-Za-z])DEU?(?![A-Za-z])|germany/i,
+    icon: `${iconBaseUrl}Germany.svg`,
+  },
 ];
 
 // 定义倍率策略组
@@ -315,7 +321,7 @@ const urlTestBaseOption = {
   type: 'url-test',
   interval: 600,
   lazy: true,
-  tolerance: 50,
+  tolerance: 30,
   'exclude-type': 'DIRECT',
   icon: `${iconBaseUrl}Auto.svg`,
   hidden: true,
@@ -327,7 +333,7 @@ const smartBaseOption = {
   type: 'smart',
   interval: 600,
   lazy: true,
-  tolerance: 50,
+  tolerance: 30,
   'exclude-type': 'DIRECT',
   icon: `${iconBaseUrl}Auto.svg`,
 };
@@ -750,6 +756,11 @@ Compatible_With_Bettbox.policyGroupOptions = serviceConfigs.map((svc) => svc.nam
 /**
  * 节点匹配缓存，避免重复执行正则
  */
+const invisibleCharsRegex = /[\u00AD\u180E\u200B\u200E\u200F\u202A-\u202E\u2060-\u206F\uFEFF\u115F\u1160\u3164\uFFA0]/g;
+function toMatchableName(name) {
+  return typeof name === 'string' ? name.replace(invisibleCharsRegex, '') : name;
+}
+
 const regionMatchCache = new Map();
 function getMatchedRegions(proxyName) {
   if (regionMatchCache.has(proxyName)) {
